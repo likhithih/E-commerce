@@ -114,7 +114,7 @@ const ProductList = ({ products, searchTerm }) => {
           </div>
 
           <div className="filter-group">
-            <label>Price Range: ${priceRange[0]} - ${priceRange[1]}</label>
+            <label>Price Range: ₹{priceRange[0]} - ₹{priceRange[1]}</label>
             <div className="price-range">
               <input
                 type="range"

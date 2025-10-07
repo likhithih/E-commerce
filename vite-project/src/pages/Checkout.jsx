@@ -310,7 +310,7 @@ const Checkout = () => {
               className="place-order-btn"
               disabled={isProcessing}
             >
-              {isProcessing ? 'Processing...' : `Place Order - $${total.toFixed(2)}`}
+              {isProcessing ? 'Processing...' : `Place Order - ₹${total.toFixed(2)}`}
             </button>
           </form>
 
@@ -344,7 +344,7 @@ const Checkout = () => {
               </div>
               <div className="total-row">
                 <span>Shipping</span>
-                <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+                <span>{shipping === 0 ? 'Free' : `₹${shipping.toFixed(2)}`}</span>
               </div>
               <div className="total-row">
                 <span>Tax</span>

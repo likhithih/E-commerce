@@ -351,7 +351,7 @@ input.error, textarea.error, select.error {
 }
 
 .logo h1 {
-  color: var(--primary-color);
+  color: red;
   font-size: var(--font-size-xl);
   font-weight: 700;
   margin: 0;
@@ -2792,6 +2792,130 @@ input:checked + .slider:before {
   justify-content: center;
   padding: var(--spacing-8) 0;
   background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Login Page Background */
+.login-page {
+  background: linear-gradient(135deg, 
+    #667eea 0%, 
+    #764ba2 25%, 
+    #f093fb 50%, 
+    #f5576c 75%, 
+    #4facfe 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.login-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.background-shapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(3, 135, 3, 0.807);
+  backdrop-filter: blur(10px);
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 80px;
+  height: 80px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.shape-2 {
+  width: 120px;
+  height: 120px;
+  top: 60%;
+  right: 15%;
+  animation-delay: 2s;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.shape-3 {
+  width: 60px;
+  height: 60px;
+  top: 80%;
+  left: 20%;
+  animation-delay: 4s;
+  background: rgba(97, 28, 28, 0.2);
+}
+
+.shape-4 {
+  width: 100px;
+  height: 100px;
+  top: 10%;
+  right: 30%;
+  animation-delay: 1s;
+  background: rgba(37, 22, 22, 0.12);
+}
+
+.shape-5 {
+  width: 140px;
+  height: 140px;
+  top: 40%;
+  left: 5%;
+  animation-delay: 3s;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.background-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+  background-size: 50px 50px;
+  background-position: 0 0, 25px 25px;
+  animation: patternMove 20s linear infinite;
+  z-index: 1;
+}
+
+@keyframes patternMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+.login-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .auth-container {
@@ -2800,12 +2924,29 @@ input:checked + .slider:before {
   padding: 0 var(--spacing-4);
 }
 
+/* Removed special container background for login page */
+.login-page .container {
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  padding: 0 var(--spacing-4);
+}
+
 .auth-card {
-  background: var(--white);
+  /* Enhanced background on the login form card */
+  background: rgba(69, 61, 61, 0.227);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-xl);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
   padding: var(--spacing-8);
-  border: 1px solid var(--gray-200);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all var(--transition-smooth);
+  backdrop-filter: blur(12px);
+}
+
+.auth-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.2);
 }
 
 .auth-header {
@@ -2815,14 +2956,14 @@ input:checked + .slider:before {
 
 .auth-header h1 {
   margin: 0 0 var(--spacing-2) 0;
-  color: var(--gray-900);
+  color: #000000;
   font-size: var(--font-size-3xl);
   font-weight: 700;
 }
 
 .auth-header p {
   margin: 0;
-  color: var(--gray-600);
+  color: #000000;
   font-size: var(--font-size-base);
 }
 
@@ -2860,17 +3001,22 @@ input:checked + .slider:before {
   width: 100%;
   padding: var(--spacing-3) var(--spacing-4);
   padding-left: var(--spacing-12);
-  border: 1px solid var(--gray-300);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--radius-lg);
   font-size: var(--font-size-base);
   transition: var(--transition-fast);
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
 }
 
 .input-wrapper input:focus {
   outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: rgba(102, 126, 234, 0.6);
+  box-shadow: 
+    0 0 0 3px rgba(102, 126, 234, 0.1),
+    0 8px 25px rgba(102, 126, 234, 0.15);
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-1px);
 }
 
 .input-wrapper input.error {
@@ -2973,21 +3119,24 @@ input:checked + .slider:before {
   gap: var(--spacing-2);
   width: 100%;
   padding: var(--spacing-4);
-  background: var(--primary-color);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: var(--white);
   border: none;
   border-radius: var(--radius-lg);
   font-size: var(--font-size-base);
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition-fast);
+  transition: all var(--transition-smooth);
   min-height: 48px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
 }
 
 .auth-button:hover:not(:disabled) {
-  background: var(--primary-hover);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
 }
 
 .auth-button:disabled {
@@ -3035,6 +3184,49 @@ input:checked + .slider:before {
 .auth-link:hover {
   color: var(--primary-hover);
   text-decoration: underline;
+}
+
+/* Login page: force labels and auth links to black */
+.login-page .form-group label {
+  color: #000000;
+}
+
+.login-page .forgot-link,
+.login-page .auth-link {
+  color: #000000;
+}
+
+.login-page .forgot-link:hover,
+.login-page .auth-link:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+/* Login page: force all text to black */
+.login-page,
+.login-page h1, .login-page h2, .login-page h3, .login-page h4, .login-page h5, .login-page h6,
+.login-page p, .login-page label, .login-page span, .login-page small,
+.login-page .auth-link, .login-page .forgot-link,
+.login-page .error-message, .login-page .field-error,
+.login-page .demo-credentials h4, .login-page .demo-credentials p, .login-page .demo-credentials small,
+.login-page .form-options, .login-page .checkbox-wrapper {
+  color: #000000 !important;
+}
+
+.login-page a,
+.login-page a:hover {
+  color: #000000 !important;
+}
+
+/* Button text on login page */
+.login-page .auth-button {
+  color: #000000;
+}
+
+/* Placeholder text inside inputs on login page */
+.login-page ::placeholder {
+  color: #000000;
+  opacity: 0.7;
 }
 
 .demo-credentials {

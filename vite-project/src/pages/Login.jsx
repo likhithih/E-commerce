@@ -81,10 +81,20 @@ const Login = () => {
   };
 
   return (
-    <div className="auth-page">
+    <div className="auth-page login-page">
+      <div className="login-background">
+        <div className="background-shapes">
+          <div className="shape shape-1"></div>
+          <div className="shape shape-2"></div>
+          <div className="shape shape-3"></div>
+          <div className="shape shape-4"></div>
+          <div className="shape shape-5"></div>
+        </div>
+        <div className="background-pattern"></div>
+      </div>
       <div className="container">
         <div className="auth-container">
-          <div className="auth-card">
+          <div className="auth-card login-card">
             <div className="auth-header">
               <h1>Welcome Back</h1>
               <p>Sign in to your account to continue shopping</p>
@@ -178,8 +188,8 @@ const Login = () => {
 
             <div className="demo-credentials">
               <h4>Demo Credentials</h4>
-              <p>Email: demo@example.com</p>
-              <p>Password: demo123</p>
+              <p>Email: admin@gmail.com</p>
+              <p>Password: admin@123</p>
               <small>Or create a new account to get started</small>
             </div>
           </div>

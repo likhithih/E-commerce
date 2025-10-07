@@ -64,7 +64,7 @@ const Cart = () => {
                 </div>
 
                 <div className="item-price">
-                  ${item.price}
+                  ₹{item.price}
                 </div>
 
                 <div className="item-quantity">
@@ -110,7 +110,7 @@ const Cart = () => {
               
               <div className="summary-row">
                 <span>Subtotal ({items.reduce((total, item) => total + item.quantity, 0)} items)</span>
-                <span>${getCartTotal().toFixed(2)}</span>
+                <span>₹{getCartTotal().toFixed(2)}</span>
               </div>
 
               <div className="summary-row">
@@ -120,7 +120,7 @@ const Cart = () => {
 
               <div className="summary-row">
                 <span>Tax</span>
-                <span>${(getCartTotal() * 0.08).toFixed(2)}</span>
+                <span>₹{(getCartTotal() * 0.08).toFixed(2)}</span>
               </div>
 
               <div className="summary-divider"></div>
@@ -128,7 +128,7 @@ const Cart = () => {
               <div className="summary-row total">
                 <span>Total</span>
                 <span>
-                  ${(getCartTotal() + (getCartTotal() > 50 ? 0 : 5.99) + (getCartTotal() * 0.08)).toFixed(2)}
+                  ₹{(getCartTotal() + (getCartTotal() > 50 ? 0 : 5.99) + (getCartTotal() * 0.08)).toFixed(2)}
                 </span>
               </div>
 
@@ -145,7 +145,7 @@ const Cart = () => {
                 <p>
                   {getCartTotal() > 50 
                     ? '🎉 You qualify for free shipping!' 
-                    : `Add $${(50 - getCartTotal()).toFixed(2)} more for free shipping`
+                    : `Add ₹${(50 - getCartTotal()).toFixed(2)} more for free shipping`
                   }
                 </p>
               </div>

@@ -123,9 +123,9 @@ const ProductDetail = ({ products }) => {
             </div>
 
             <div className="product-price">
-              <span className="current-price">${product.price}</span>
+              <span className="current-price">₹{product.price}</span>
               {product.originalPrice && (
-                <span className="original-price">${product.originalPrice}</span>
+                <span className="original-price">₹{product.originalPrice}</span>
               )}
             </div>
 
@@ -176,7 +176,7 @@ const ProductDetail = ({ products }) => {
             <div className="product-guarantees">
               <div className="guarantee">
                 <Truck size={20} />
-                <span>Free shipping on orders over $50</span>
+                <span>Free shipping on orders over 500 rs</span>
               </div>
               <div className="guarantee">
                 <RotateCcw size={20} />
